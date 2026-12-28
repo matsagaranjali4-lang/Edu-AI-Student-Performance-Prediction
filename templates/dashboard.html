@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2{
+            text-align: center;
+            color: #333;
+        }
+
+        .table-container{
+            width: 90%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th{
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+        }
+
+        td{
+            text-align: center;
+            padding: 10px;
+        }
+
+        tr:nth-child(even){
+            background: #f2f2f2;
+        }
+
+        tr:hover{
+            background: #e8f5e9;
+            transition: 0.3s;
+        }
+
+        .btn-delete{
+            padding: 5px 10px;
+            background: red;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn-delete:hover{
+            background: darkred;
+        }
+
+        .excellent{
+            color: green;
+            font-weight: bold;
+        }
+
+        .average{
+            color: orange;
+            font-weight: bold;
+        }
+
+        .poor{
+            color: red;
+            font-weight: bold;
+        }
+
+        .back-btn{
+            margin-top: 15px;
+            display: block;
+            text-align: center;
+        }
+
+        button{
+            padding: 8px 15px;
+            border: none;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student Dashboard</h2>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+    <th>Sr No</th>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Score</th>
+    <th>Result</th>
+    <th>Action</th>
+</tr>
+
+{% for row in data %}
+<tr>
+
+    <td>{{ loop.index }}</td>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+
+    <td>
+        {% if row[2] >= 80 %}
+            <span class="excellent">Excellent</span>
+        {% elif row[2] >= 60 %}
+            <span class="average">Average</span>
+        {% else %}
+            <span class="poor">Poor</span>
+        {% endif %}
+    </td>
+
+    <td>
+        <a class="btn-delete" href="/delete/{{ row[0] }}">Delete</a>
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="back-btn">
+    <button onclick="history.back()">⬅ Back</button>
+</div>
+
+</body>
+</html>
